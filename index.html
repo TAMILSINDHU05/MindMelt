@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindMelt - Daily Mental Reset Companion</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes gradient { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+        @keyframes spin-slow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        .animate-fadeIn { animation: fadeIn 0.5s ease-out; }
+        .animate-gradient { background-size: 200% 200%; animation: gradient 3s ease infinite; }
+        .animate-spin-slow { animation: spin-slow 3s linear infinite; }
+        * { scroll-behavior: smooth; }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-slate-950 via-purple-950 to-slate-950 text-white overflow-x-hidden">
+    
+    <div class="fixed inset-0 pointer-events-none">
+        <div id="heroGlow" class="absolute inset-0 bg-gradient-to-br from-cyan-500/10 via-purple-500/10 to-pink-500/10 transition-opacity duration-3000"></div>
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(139,92,246,0.15),transparent_50%)]"></div>
+    </div>
+    
+    <!-- Hero -->
+    <div class="relative min-h-screen flex items-center justify-center px-4 py-20">
+        <div class="relative z-10 text-center max-w-5xl mx-auto">
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-purple-500/20 border border-purple-500/30 mb-8 animate-pulse">
+                <span class="text-sm text-purple-300">🧠 Daily Mind Reset App</span>
+            </div>
+            <h1 class="text-6xl md:text-8xl lg:text-9xl font-bold mb-6 bg-gradient-to-r from-cyan-400 via-purple-400 to-pink-400 bg-clip-text text-transparent animate-gradient">MindMelt</h1>
+            <p class="text-3xl md:text-5xl font-light mb-4 text-slate-200">Your Daily Mental Reset Starts Here</p>
+            <p class="text-lg md:text-xl text-slate-400 mb-12 max-w-2xl mx-auto leading-relaxed">MindMelt gives you short 30-second grounding practices to release stress and center your mind.</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center mb-8">
+                <button onclick="document.getElementById('reset-exercises').scrollIntoView({behavior:'smooth'})" class="px-8 py-4 bg-gradient-to-r from-cyan-500 to-purple-500 rounded-full font-semibold text-lg hover:scale-105 transition-all shadow-lg">✨ Start Reset</button>
+                <button onclick="document.getElementById('reset-exercises').scrollIntoView({behavior:'smooth'})" class="px-8 py-4 bg-white/5 border border-white/10 rounded-full font-semibold text-lg hover:bg-white/10 transition-all">Explore Exercises</button>
+            </div>
+            <div class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-green-500/10 border border-green-500/20">
+                <span class="text-green-300 font-semibold">📈 <span id="resetCounter">0</span> resets completed today</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Exercises -->
+    <div id="reset-exercises" class="relative max-w-7xl mx-auto px-4 py-24">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl md:text-6xl font-bold mb-4 bg-gradient-to-r from-cyan-400 to-purple-400 bg-clip-text text-transparent">Micro-Reset Exercises</h2>
+            <p class="text-xl text-slate-400">Three powerful tools to reset your mind in 30 seconds</p>
+        </div>
+
+        <div class="grid lg:grid-cols-3 gap-8">
+            <!-- Sensory -->
+            <div class="bg-gradient-to-br from-purple-900/40 to-pink-900/40 backdrop-blur-lg border border-purple-500/30 rounded-3xl p-8 hover:scale-105 transition-all">
+                <h3 class="text-2xl font-bold text-purple-300 mb-6">⭐ Sensory Reset</h3>
+                <p class="text-slate-400 mb-6">Ground yourself by focusing on your senses</p>
+                <div class="grid grid-cols-2 gap-3 mb-6">
+                    <button onclick="handleSense('hear','Close your eyes. What\\'s the furthest sound you can hear?')" class="sense-btn p-4 rounded-xl bg-white/5 hover:bg-purple-500 transition-all">👂 Hear</button>
+                    <button onclick="handleSense('see','Look around. Find three things that are the same color.')" class="sense-btn p-4 rounded-xl bg-white/5 hover:bg-pink-500 transition-all">👀 See</button>
+                    <button onclick="handleSense('touch','Feel your feet on the ground. Press them down. You are here.')" class="sense-btn p-4 rounded-xl bg-white/5 hover:bg-purple-500 transition-all">👆 Touch</button>
+                    <button onclick="handleSense('smell','Take a deep breath through your nose. Hold for 3 seconds.')" class="sense-btn p-4 rounded-xl bg-white/5 hover:bg-pink-500 transition-all">👃 Smell</button>
+                    <button onclick="handleSense('taste','Run your tongue over your teeth. Notice the taste.')" class="sense-btn p-4 rounded-xl bg-white/5 hover:bg-purple-500 transition-all col-span-2">👅 Taste</button>
+                </div>
+                <div id="senseMsg" class="hidden bg-purple-500/20 rounded-xl p-5 border border-purple-500/30"><p class="text-sm text-slate-200"></p></div>
+                <div id="sensePrompt" class="bg-white/5 rounded-xl p-4 text-center"><p class="text-slate-500 text-sm">👆 Click a sense to begin</p></div>
+            </div>
+
+            <!-- Breathing -->
+            <div class="bg-gradient-to-br from-cyan-900/40 to-blue-900/40 backdrop-blur-lg border border-cyan-500/30 rounded-3xl p-8 hover:scale-105 transition-all">
+                <h3 class="text-2xl font-bold text-cyan-300 mb-6">⭐ Breathing Reset</h3>
+                <p class="text-slate-400 mb-6">Follow the circle. Breathe with it.</p>
+                <div class="flex flex-col items-center justify-center min-h-72 py-8">
+                    <div id="breathCircle" class="w-32 h-32 rounded-full bg-gradient-to-br from-cyan-400 to-blue-500 shadow-2xl transition-all" style="transform:scale(1);transition-duration:4000ms"></div>
+                    <p id="breathText" class="mt-8 text-3xl font-light text-cyan-300">✨ Breathe In...</p>
+                    <p class="mt-2 text-sm text-cyan-400/60">4 seconds each phase</p>
+                </div>
+            </div>
+
+            <!-- Emotional -->
+            <div class="bg-gradient-to-br from-pink-900/40 to-rose-900/40 backdrop-blur-lg border border-pink-500/30 rounded-3xl p-8 hover:scale-105 transition-all">
+                <h3 class="text-2xl font-bold text-pink-300 mb-6">⭐ Emotional Reset</h3>
+                <p class="text-slate-400 mb-6">Write one sentence about how you feel</p>
+                <div id="journalInput">
+                    <textarea id="journalText" placeholder="I feel..." class="w-full h-32 bg-white/5 border border-pink-500/30 rounded-xl p-4 text-white resize-none mb-4" oninput="document.getElementById('journalBtn').disabled=!this.value.trim()"></textarea>
+                    <button id="journalBtn" onclick="submitJournal()" disabled class="w-full py-3 bg-gradient-to-r from-pink-500 to-rose-500 rounded-xl font-semibold hover:scale-105 transition-all disabled:opacity-50">Release It</button>
+                </div>
+                <div id="journalResp" class="hidden bg-pink-500/20 rounded-xl p-6 text-center min-h-48 flex flex-col items-center justify-center border border-pink-500/30">
+                    <p class="text-6xl mb-4">❤️</p>
+                    <p id="comfortMsg" class="text-pink-300 font-semibold text-lg mb-2"></p>
+                    <p class="text-slate-400 text-sm">You're doing great.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Heatmap -->
+    <div class="max-w-7xl mx-auto px-4 py-24">
+        <div class="text-center mb-12">
+            <h2 class="text-4xl md:text-6xl font-bold mb-4 bg-gradient-to-r from-green-400 to-emerald-400 bg-clip-text text-transparent">Your Reset Activity</h2>
+            <p class="text-xl text-slate-400">Track your daily mental resets</p>
+        </div>
+        <div class="bg-gradient-to-br from-green-900/30 to-emerald-900/30 backdrop-blur-lg border border-green-500/20 rounded-3xl p-8">
+            <div id="heatmap" class="flex gap-2 overflow-x-auto pb-4"></div>
+            <div class="mt-6 flex justify-between text-sm text-slate-400">
+                <div class="flex items-center gap-4">
+                    <span>Less</span>
+                    <div class="flex gap-2">
+                        <div class="w-5 h-5 rounded" style="background:rgba(255,255,255,0.05)"></div>
+                        <div class="w-5 h-5 rounded" style="background:rgba(34,197,94,0.4)"></div>
+                        <div class="w-5 h-5 rounded" style="background:rgba(34,197,94,0.7)"></div>
+                        <div class="w-5 h-5 rounded" style="background:rgba(34,197,94,1)"></div>
+                    </div>
+                    <span>More</span>
+                </div>
+                <span class="text-green-400 font-semibold">12 weeks</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI Coach -->
+    <div class="max-w-4xl mx-auto px-4 py-24">
+        <div class="bg-gradient-to-br from-violet-900/40 to-purple-900/40 backdrop-blur-lg border border-violet-500/30 rounded-3xl p-12 text-center">
+            <p class="text-6xl mb-6">🧠</p>
+            <h2 class="text-3xl font-bold mb-6 text-violet-300">AI Micro-Coach</h2>
+            <div class="bg-white/5 rounded-2xl p-8 mb-6 min-h-32 flex items-center justify-center">
+                <p id="aiTip" class="text-2xl text-slate-200 italic font-light"></p>
+            </div>
+            <button onclick="newTip()" class="px-8 py-4 bg-gradient-to-r from-violet-500 to-purple-500 rounded-full hover:scale-105 transition-all font-semibold">✨ Get Another Tip</button>
+        </div>
+    </div>
+
+    <!-- Sounds -->
+    <div class="max-w-5xl mx-auto px-4 py-24">
+        <div class="text-center mb-12">
+            <h2 class="text-4xl md:text-6xl font-bold mb-4 bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">Calming Sound Clips</h2>
+            <p class="text-xl text-slate-400">One-tap sound resets</p>
+        </div>
+        <div class="grid md:grid-cols-3 gap-6">
+            <button id="snd-rain" onclick="playSound('rain','from-blue-500 to-cyan-500')" class="p-8 rounded-2xl border bg-white/5 border-white/10 hover:scale-105 transition-all">
+                <p class="text-6xl mb-4">🌧️</p>
+                <h3 class="text-2xl font-semibold mb-2">Rain</h3>
+                <p class="text-sm text-slate-400">Tap to play</p>
+            </button>
+            <button id="snd-ocean" onclick="playSound('ocean','from-cyan-500 to-teal-500')" class="p-8 rounded-2xl border bg-white/5 border-white/10 hover:scale-105 transition-all">
+                <p class="text-6xl mb-4">🌊</p>
+                <h3 class="text-2xl font-semibold mb-2">Ocean</h3>
+                <p class="text-sm text-slate-400">Tap to play</p>
+            </button>
+            <button id="snd-forest" onclick="playSound('forest','from-green-500 to-emerald-500')" class="p-8 rounded-2xl border bg-white/5 border-white/10 hover:scale-105 transition-all">
+                <p class="text-6xl mb-4">🌲</p>
+                <h3 class="text-2xl font-semibold mb-2">Forest</h3>
+                <p class="text-sm text-slate-400">Tap to play</p>
+            </button>
+        </div>
+    </div>
+
+    <!-- Newsletter -->
+    <div class="max-w-3xl mx-auto px-4 py-24">
+        <div class="bg-gradient-to-br from-orange-900/40 to-amber-900/40 backdrop-blur-lg border border-orange-500/30 rounded-3xl p-12 text-center">
+            <h2 class="text-4xl font-bold mb-4 text-orange-300">Get One Reset Tip Per Day</h2>
+            <p class="text-xl text-slate-300 mb-8">Daily micro-practices delivered. No fluff, just resets.</p>
+            <div id="emailForm" class="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
+                <input id="emailInput" type="email" placeholder="your@email.com" class="flex-1 px-6 py-4 bg-white/5 border border-orange-500/30 rounded-full text-white" oninput="document.getElementById('emailBtn').disabled=!this.value.includes('@')">
+                <button id="emailBtn" onclick="submitEmail()" disabled class="px-8 py-4 bg-gradient-to-r from-orange-500 to-amber-500 rounded-full font-semibold hover:scale-105 transition-all disabled:opacity-50">Start Daily Resets</button>
+            </div>
+            <div id="emailSuccess" class="hidden py-8">
+                <p class="text-6xl mb-4">✨</p>
+                <p class="text-2xl text-orange-300 font-semibold">You're in!</p>
+                <p class="text-slate-400 mt-2">Check your inbox for your first tip.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="border-t border-white/10 py-12 text-center text-slate-500">
+        <p class="text-2xl font-light mb-2 bg-gradient-to-r from-cyan-400 to-purple-400 bg-clip-text text-transparent">MindMelt</p>
+        <p class="text-sm">Your daily mental reset companion</p>
+    </div>
+
+    <script>
+        let resetCount=0,breathPhase=0,activeSound=null,senseTimeout=null;
+        const tips=["You seem a little low today. Try a quick grounding reset.","Remember to unclench your jaw.","Drink some water, your mind needs it too.","When was the last time you took a deep breath?","Your shoulders are probably tense right now.","It's okay to pause.","Notice three things you can see right now.","Your past self would be proud.","Place your hand on your heart. You're alive.","Look away from the screen. Let your eyes rest.","What would you tell a friend feeling this way?","You're allowed to take up space."];
+        const comforts=["Thank you for sharing. Your feelings are valid.","I see you. What you're feeling matters.","You're doing better than you think.","It's brave to acknowledge how you feel.","Your emotions are information, not instructions.","This feeling is temporary. You've gotten through 100% of your worst days."];
+        
+        function updateCount(){resetCount++;document.getElementById('resetCounter').textContent=resetCount;}
+        
+        function handleSense(s,msg){
+            clearTimeout(senseTimeout);
+            document.getElementById('senseMsg').classList.remove('hidden');
+            document.getElementById('sensePrompt').classList.add('hidden');
+            document.getElementById('senseMsg').querySelector('p').textContent=msg;
+            updateCount();
+            senseTimeout=setTimeout(()=>{
+                document.getElementById('senseMsg').classList.add('hidden');
+                document.getElementById('sensePrompt').classList.remove('hidden');
+            },8000);
+        }
+        
+        function breathe(){
+            const c=document.getElementById('breathCircle'),t=document.getElementById('breathText');
+            const phases=[{s:1.6,txt:'✨ Breathe In...',sh:'0 0 60px rgba(34,211,238,0.6)'},{s:1.3,txt:'⏸️ Hold...',sh:'0 0 40px rgba(34,211,238,0.5)'},{s:0.8,txt:'💨 Breathe Out...',sh:'0 0 20px rgba(59,130,246,0.4)'}];
+            c.style.transform=`scale(${phases[breathPhase].s})`;
+            c.style.boxShadow=phases[breathPhase].sh;
+            t.textContent=phases[breathPhase].txt;
+            breathPhase=(breathPhase+1)%3;
+        }
+        setInterval(breathe,4000);
+        
+        function submitJournal(){
+            const txt=document.getElementById('journalText').value;
+            if(txt.trim()){
+                document.getElementById('journalInput').classList.add('hidden');
+                document.getElementById('journalResp').classList.remove('hidden');
+                document.getElementById('comfortMsg').textContent=comforts[Math.floor(Math.random()*comforts.length)];
+                updateCount();
+                setTimeout(()=>{
+                    document.getElementById('journalInput').classList.remove('hidden');
+                    document.getElementById('journalResp').classList.add('hidden');
+                    document.getElementById('journalText').value='';
+                    document.getElementById('journalBtn').disabled=true;
+                },6000);
+            }
+        }
+        
+        function genHeatmap(){
+            const h=document.getElementById('heatmap');
+            for(let w=0;w<12;w++){
+                const col=document.createElement('div');
+                col.className='flex flex-col gap-2';
+                for(let d=0;d<7;d++){
+                    const r=Math.random(),i=r<0.2?0:r<0.5?1:r<0.8?2:3;
+                    const cell=document.createElement('div');
+                    cell.className='w-5 h-5 rounded transition-all hover:scale-150 cursor-pointer';
+                    cell.style.background=i===0?'rgba(255,255,255,0.05)':i===1?'rgba(34,197,94,0.4)':i===2?'rgba(34,197,94,0.7)':'rgba(34,197,94,1)';
+                    if(i>2)cell.style.boxShadow='0 0 10px rgba(34,197,94,0.5)';
+                    cell.title=`${i} resets`;
+                    col.appendChild(cell);
+                }
+                h.appendChild(col);
+            }
+        }
+        genHeatmap();
+        
+        function newTip(){document.getElementById('aiTip').textContent='"'+tips[Math.floor(Math.random()*tips.length)]+'"';}
+        newTip();
+        
+        function playSound(s,grad){
+            const btn=document.getElementById('snd-'+s);
+            btn.className=`p-8 rounded-2xl border transition-all duration-500 transform bg-gradient-to-br ${grad} border-white/40 scale-110 shadow-2xl`;
+            updateCount();
+            
+            // Create and play audio with better sources
+            if(activeSound){
+                activeSound.pause();
+                activeSound.currentTime=0;
+            }
+            
+            const audio=new Audio();
+            const soundUrls={
+                'rain':'https://www.soundjay.com/rain-ambience-01.mp3',
+                'ocean':'https://www.soundjay.com/ocean-waves-01.mp3',
+                'forest':'https://www.soundjay.com/forest-ambience-01.mp3'
+            };
+            
+            audio.src=soundUrls[s]||'';
+            audio.volume=0.6;
+            audio.crossOrigin='anonymous';
+            audio.loop=true;
+            
+            audio.play()
+                .then(()=>{activeSound=audio;console.log('Playing '+s);})
+                .catch(e=>{
+                    console.log('Error playing audio:',e);
+                    alert('Audio may not load due to browser restrictions. Try allowing audio permissions.');
+                });
+            
+            setTimeout(()=>{btn.className='p-8 rounded-2xl border bg-white/5 border-white/10 hover:scale-105 transition-all'},3000);
+        }
+        
+        function submitEmail(){
+            if(document.getElementById('emailInput').value.includes('@')){
+                document.getElementById('emailForm').classList.add('hidden');
+                document.getElementById('emailSuccess').classList.remove('hidden');
+            }
+        }
+        
+        setInterval(()=>{document.getElementById('heroGlow').style.opacity=Math.random()>0.5?'1':'0.5'},3000);
+    </script>
+</body>
+</html>
